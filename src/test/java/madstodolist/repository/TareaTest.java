@@ -245,4 +245,31 @@ public class TareaTest {
         Tarea tareaBD = tareaRepository.findById(tareaId).orElse(null);
         assertThat(tareaBD.getTitulo()).isEqualTo(tarea.getTitulo());
     }
+
+    @Test
+    public void guardarTareaConDuracionEnBaseDatos() {
+        // GIVEN
+        // Un usuario y una tarea con duración en la base de datos
+        Usuario usuario = new Usuario("user@ua");
+        usuarioRepository.save(usuario);
+        Tarea tarea = new Tarea(usuario, "Práctica 1 de MADS");
+        tarea.setDuracion(60);  // Seteamos una duración de 60 minutos
+
+        // WHEN
+        // salvamos la tarea en la BD,
+        tareaRepository.save(tarea);
+
+        // THEN
+        // se actualiza el id de la tarea,
+        assertThat(tarea.getId()).isNotNull();
+
+        // y con ese identificador se recupera de la base de datos la tarea
+        // con los valores correctos de las propiedades y la relación con
+        // el usuario actualizado también correctamente,
+        Tarea tareaBD = tareaRepository.findById(tarea.getId()).orElse(null);
+        assertThat(tareaBD.getTitulo()).isEqualTo(tarea.getTitulo());
+        assertThat(tareaBD.getUsuario()).isEqualTo(usuario);
+        assertThat(tareaBD.getDuracion()).isEqualTo(60);  // Comprobamos que la duración se ha guardado correctamente
+    }
+
 }

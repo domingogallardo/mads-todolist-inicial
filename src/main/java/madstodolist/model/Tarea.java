@@ -16,6 +16,8 @@ public class Tarea implements Serializable {
     private Long id;
     @NotNull
     private String titulo;
+    @NotNull
+    private int duracion = 0;
 
     @NotNull
     // Relación muchos-a-uno entre tareas y usuario
@@ -68,6 +70,14 @@ public class Tarea implements Serializable {
             // Añade la tarea a la lista de tareas del usuario
             usuario.addTarea(this);
         }
+    }
+
+    public int getDuracion() {
+        return duracion;
+    }
+
+    public void setDuracion(int duracion) {
+        this.duracion = duracion;
     }
 
     @Override
